@@ -57,6 +57,8 @@ if DRY:  # 合鍵の確認だけして終了（投稿はしない）
     u = api(IGID, {'fields': 'username'}, 'GET')
     lim = api(f'{IGID}/content_publishing_limit', {'fields': 'quota_usage,config'}, 'GET')
     print('合鍵OK: Instagram @' + u.get('username', '?'), '/ 投稿枠:', lim.get('data'))
+    exp = api('debug_token', {'input_token': TOKEN}, 'GET').get('data', {}).get('expires_at')
+    print('合鍵の有効期限:', '期限なし' if exp == 0 else (datetime.fromtimestamp(exp, timezone.utc).strftime('%Y-%m-%d') if exp else '確認できず'))
     raise SystemExit(0)
 
 if len(urls) == 1:
