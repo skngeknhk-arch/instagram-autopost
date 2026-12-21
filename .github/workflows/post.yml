@@ -1,7 +1,5 @@
 name: Instagram daily post
 on:
-  schedule:
-    - cron: '7 10 * * *'   # 毎日 19:07 JST（UTC 10:07）。GitHubの混雑で数分〜数十分遅れることがあります
   workflow_dispatch:
     inputs:
       dry_run:
